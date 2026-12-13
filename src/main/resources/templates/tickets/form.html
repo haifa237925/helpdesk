@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{layout :: head(#{nav.new})}"></head>
+<body>
+<nav th:replace="~{layout :: navbar('new')}"></nav>
+<main class="container my-4" style="max-width: 720px">
+    <h1 class="h3 mb-4" th:text="#{nav.new}">Nouveau ticket</h1>
+
+    <form th:action="@{/tickets}" th:object="${ticketForm}" method="post" novalidate>
+        <div class="mb-3">
+            <label class="form-label" for="title" th:text="#{ticket.title}">Titre</label>
+            <input type="text" id="title" th:field="*{title}" class="form-control" th:errorclass="is-invalid"/>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Erreur</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="description" th:text="#{ticket.description}">Description</label>
+            <textarea id="description" rows="5" th:field="*{description}" class="form-control" th:errorclass="is-invalid"></textarea>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('description')}" th:errors="*{description}">Erreur</div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="priority" th:text="#{ticket.priority}">Priorité</label>
+                <select id="priority" th:field="*{priority}" class="form-select" th:errorclass="is-invalid">
+                    <option th:each="p : ${priorities}" th:value="${p}" th:text="#{${'priority.' + p}}">Moyenne</option>
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label" for="requesterId" th:text="#{ticket.requester}">Demandeur</label>
+                <select id="requesterId" th:field="*{requesterId}" class="form-select" th:errorclass="is-invalid">
+                    <option value="">--</option>
+                    <option th:each="u : ${clients}" th:value="${u.id}" th:text="${u.fullName}">Client</option>
+                </select>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('requesterId')}" th:errors="*{requesterId}">Erreur</div>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary" th:text="#{common.save}">Enregistrer</button>
+        <a class="btn btn-link" th:href="@{/tickets}" th:text="#{common.cancel}">Annuler</a>
+    </form>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>

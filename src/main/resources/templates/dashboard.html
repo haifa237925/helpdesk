@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{layout :: head(#{nav.dashboard})}"></head>
+<body>
+<nav th:replace="~{layout :: navbar('dashboard')}"></nav>
+<div th:replace="~{layout :: flash}"></div>
+<main class="container my-4">
+    <h1 class="h3 mb-4" th:text="#{nav.dashboard}">Dashboard</h1>
+    <div class="row g-3">
+        <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body">
+            <div class="display-6" th:text="${stats.open()}">0</div><div th:text="#{status.OPEN}">Ouvert</div></div></div></div>
+        <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body">
+            <div class="display-6" th:text="${stats.inProgress()}">0</div><div th:text="#{status.IN_PROGRESS}">En cours</div></div></div></div>
+        <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body">
+            <div class="display-6" th:text="${stats.resolved()}">0</div><div th:text="#{status.RESOLVED}">Résolu</div></div></div></div>
+        <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body">
+            <div class="display-6" th:text="${stats.closed()}">0</div><div th:text="#{status.CLOSED}">Fermé</div></div></div></div>
+    </div>
+    <p class="mt-4">
+        <span th:text="#{dashboard.total}">Total</span> : <strong th:text="${stats.total()}">0</strong> ·
+        <span class="text-danger" th:text="#{ticket.overdue}">En retard</span> : <strong th:text="${stats.overdue()}">0</strong>
+    </p>
+</main>
+<footer th:replace="~{layout :: footer}"></footer>
+</body>
+</html>
