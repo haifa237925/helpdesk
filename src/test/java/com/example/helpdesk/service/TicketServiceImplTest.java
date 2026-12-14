@@ -1,7 +1,9 @@
 package com.example.helpdesk.service;
 
 import com.example.helpdesk.domain.*;
+import com.example.helpdesk.dto.TicketFilter;
 import com.example.helpdesk.dto.TicketForm;
+import com.example.helpdesk.dto.TicketPage;
 import com.example.helpdesk.exception.InvalidTransitionException;
 import com.example.helpdesk.exception.NotFoundException;
 import com.example.helpdesk.repository.AppUserRepository;
@@ -11,12 +13,19 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
+import org.mockito.ArgumentMatchers;
 import org.mockito.Captor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
+
 import java.time.Duration;
+import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -137,5 +146,19 @@ class TicketServiceImplTest {
 
         assertThat(t.getStatus()).isEqualTo(TicketStatus.RESOLVED);
         verify(notifier).notify(eq("alice@client.tn"), contains("RESOLVED"));
+    }
+
+    @Test
+    void search_returnsMappedPage() {
+        Ticket t = ticketWithStatus(TicketStatus.OPEN);
+        when(tickets.findAll(ArgumentMatchers.<Specification<Ticket>>any(), any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of(t), PageRequest.of(0, 8), 1));
+
+        TicketPage page = service.search(new TicketFilter("bug", null, null, null), 0, 8, "title");
+
+        assertThat(page.items()).hasSize(1);
+        assertThat(page.items().get(0).title()).isEqualTo("Bug");
+        assertThat(page.totalElements()).isEqualTo(1);
+        assertThat(page.hasNext()).isFalse();
     }
 }

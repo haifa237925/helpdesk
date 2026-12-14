@@ -5,10 +5,6 @@ spring:
     url: jdbc:h2:mem:helpdesk;DB_CLOSE_DELAY=-1
     username: sa
     password:
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
   jpa:
     hibernate:
       ddl-auto: create-drop
@@ -17,9 +13,16 @@ spring:
   thymeleaf:
     cache: false
     encoding: UTF-8
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
   threads:
     virtual:
       enabled: true      # Java 21 : requêtes web traitées par des virtual threads
+
+app:
+  upload-dir: uploads    # dossier des pièces jointes
 
 management:
   endpoints:

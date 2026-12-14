@@ -4,6 +4,7 @@ import com.example.helpdesk.domain.AppUser;
 import com.example.helpdesk.domain.Role;
 import com.example.helpdesk.dto.UserForm;
 import com.example.helpdesk.repository.AppUserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,9 +14,11 @@ import java.util.List;
 public class UserServiceImpl implements UserService {
 
     private final AppUserRepository repository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserServiceImpl(AppUserRepository repository) {
+    public UserServiceImpl(AppUserRepository repository, PasswordEncoder passwordEncoder) {
         this.repository = repository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
@@ -32,6 +35,7 @@ public class UserServiceImpl implements UserService {
         if (repository.existsByEmail(form.getEmail())) {
             throw new IllegalArgumentException("Cet email existe déjà.");
         }
-        return repository.save(new AppUser(form.getFullName(), form.getEmail(), form.getRole()));
+        return repository.save(new AppUser(form.getFullName(), form.getEmail(), form.getRole(),
+                passwordEncoder.encode(form.getPassword())));
     }
 }

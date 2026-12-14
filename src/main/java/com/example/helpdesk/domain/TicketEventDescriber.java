@@ -17,6 +17,10 @@ public final class TicketEventDescriber {
                     "Statut : " + from + " → " + to;
             case Escalated(Priority from, Priority to) ->
                     "Priorité : " + from + " → " + to;
+            case Commented(UserRef(Long id, String name)) ->
+                    "Commentaire de " + name;
+            case AttachmentAdded(String fileName) ->
+                    "Pièce jointe ajoutée : " + fileName;
         };
     }
 }

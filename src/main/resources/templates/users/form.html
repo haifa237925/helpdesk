@@ -17,6 +17,11 @@
             <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Erreur</div>
         </div>
         <div class="mb-3">
+            <label class="form-label" for="password" th:text="#{user.password}">Mot de passe</label>
+            <input id="password" type="password" th:field="*{password}" class="form-control" th:errorclass="is-invalid"/>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Erreur</div>
+        </div>
+        <div class="mb-3">
             <label class="form-label" for="role" th:text="#{user.role}">Rôle</label>
             <select id="role" th:field="*{role}" class="form-select">
                 <option th:each="r : ${roles}" th:value="${r}" th:text="#{${'role.' + r}}">Client</option>

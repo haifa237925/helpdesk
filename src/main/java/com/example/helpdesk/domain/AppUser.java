@@ -24,9 +24,18 @@ public class AppUser {
     @Column(nullable = false)
     private Role role;
 
+    /** Hash BCrypt du mot de passe. */
+    @Column(nullable = false)
+    private String password = "";
+
     public AppUser(String fullName, String email, Role role) {
         this.fullName = fullName;
         this.email = email;
         this.role = role;
+    }
+
+    public AppUser(String fullName, String email, Role role, String passwordHash) {
+        this(fullName, email, role);
+        this.password = passwordHash;
     }
 }

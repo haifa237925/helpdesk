@@ -30,4 +30,12 @@ class TicketEventDescriberTest {
         String text = TicketEventDescriber.describe(new Escalated(Priority.LOW, Priority.CRITICAL));
         assertThat(text).isEqualTo("Priorité : LOW → CRITICAL");
     }
+
+    @Test
+    void describesCommentAndAttachment() {
+        assertThat(TicketEventDescriber.describe(new Commented(new UserRef(3L, "Alice"))))
+                .isEqualTo("Commentaire de Alice");
+        assertThat(TicketEventDescriber.describe(new AttachmentAdded("log.txt")))
+                .isEqualTo("Pièce jointe ajoutée : log.txt");
+    }
 }

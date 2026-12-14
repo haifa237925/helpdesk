@@ -20,6 +20,6 @@ public class TicketForm {
     @NotNull(message = "Choisissez une priorité")
     private Priority priority = Priority.MEDIUM;
 
-    @NotNull(message = "Choisissez le client demandeur")
+    /** Obligatoire pour agent/admin (contrôlé dans le contrôleur) ; imposé pour un client. */
     private Long requesterId;
 }

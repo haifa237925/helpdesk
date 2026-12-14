@@ -15,6 +15,10 @@ public sealed interface TicketEvent {
 
     record Escalated(Priority from, Priority to) implements TicketEvent { }
 
+    record Commented(UserRef author) implements TicketEvent { }
+
+    record AttachmentAdded(String fileName) implements TicketEvent { }
+
     /** Record imbriqué dans Assigned : sert aux nested record patterns. */
     record UserRef(Long id, String name) { }
 }

@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
 
-public record TicketDetail(Long id, String title, String description, Priority priority,
+public record TicketDetail(Long id, Long requesterId, String title, String description, Priority priority,
                            TicketStatus status, String requesterName, String assigneeName,
                            LocalDateTime createdAt, LocalDateTime dueAt, boolean overdue,
                            List<HistoryLine> history, Set<TicketStatus> nextStatuses) { }

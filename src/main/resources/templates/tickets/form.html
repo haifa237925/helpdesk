@@ -24,7 +24,7 @@
                     <option th:each="p : ${priorities}" th:value="${p}" th:text="#{${'priority.' + p}}">Moyenne</option>
                 </select>
             </div>
-            <div class="col-md-6 mb-3">
+            <div class="col-md-6 mb-3" th:if="${!currentUser.client}">
                 <label class="form-label" for="requesterId" th:text="#{ticket.requester}">Demandeur</label>
                 <select id="requesterId" th:field="*{requesterId}" class="form-select" th:errorclass="is-invalid">
                     <option value="">--</option>

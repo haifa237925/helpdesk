@@ -11,17 +11,28 @@
 <body>
 <nav th:fragment="navbar(active)" class="navbar navbar-expand navbar-dark bg-dark">
     <div class="container">
-        <a class="navbar-brand" th:href="@{/dashboard}" th:text="#{app.name}">HelpDesk</a>
-        <ul class="navbar-nav ms-auto">
-            <li class="nav-item"><a class="nav-link" th:classappend="${active == 'dashboard'} ? 'active'"
-                                    th:href="@{/dashboard}" th:text="#{nav.dashboard}">Dashboard</a></li>
-            <li class="nav-item"><a class="nav-link" th:classappend="${active == 'tickets'} ? 'active'"
-                                    th:href="@{/tickets}" th:text="#{nav.tickets}">Tickets</a></li>
-            <li class="nav-item"><a class="nav-link" th:classappend="${active == 'new'} ? 'active'"
-                                    th:href="@{/tickets/new}" th:text="#{nav.new}">New</a></li>
-            <li class="nav-item"><a class="nav-link" th:classappend="${active == 'users'} ? 'active'"
-                                    th:href="@{/users}" th:text="#{nav.users}">Users</a></li>
-            <li class="nav-item"><a class="nav-link" th:href="@{/tickets/export}" th:text="#{nav.export}">CSV</a></li>
+        <a class="navbar-brand" th:href="@{/}" th:text="#{app.name}">HelpDesk</a>
+        <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item" th:if="${currentUser != null and currentUser.staff}">
+                <a class="nav-link" th:classappend="${active == 'dashboard'} ? 'active'"
+                   th:href="@{/dashboard}" th:text="#{nav.dashboard}">Dashboard</a></li>
+            <li class="nav-item" th:if="${currentUser != null}">
+                <a class="nav-link" th:classappend="${active == 'tickets'} ? 'active'"
+                   th:href="@{/tickets}" th:text="#{nav.tickets}">Tickets</a></li>
+            <li class="nav-item" th:if="${currentUser != null and (currentUser.client or currentUser.admin)}">
+                <a class="nav-link" th:classappend="${active == 'new'} ? 'active'"
+                   th:href="@{/tickets/new}" th:text="#{nav.new}">New</a></li>
+            <li class="nav-item" th:if="${currentUser != null and currentUser.admin}">
+                <a class="nav-link" th:classappend="${active == 'users'} ? 'active'"
+                   th:href="@{/users}" th:text="#{nav.users}">Users</a></li>
+            <li class="nav-item" th:if="${currentUser != null and currentUser.staff}">
+                <a class="nav-link" th:href="@{/tickets/export}" th:text="#{nav.export}">CSV</a></li>
+            <li class="nav-item ms-3 text-light" th:if="${currentUser != null}">
+                <small th:text="${currentUser.fullName} + ' (' + ${currentUser.role} + ')'">Nom</small></li>
+            <li class="nav-item ms-2" th:if="${currentUser != null}">
+                <form th:action="@{/logout}" method="post" class="d-inline">
+                    <button class="btn btn-sm btn-outline-light" th:text="#{nav.logout}">Logout</button>
+                </form></li>
         </ul>
     </div>
 </nav>

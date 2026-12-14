@@ -3,6 +3,8 @@ package com.example.helpdesk.service;
 import com.example.helpdesk.domain.*;
 import com.example.helpdesk.domain.TicketEvent.*;
 import com.example.helpdesk.dto.TicketDetail;
+import com.example.helpdesk.dto.TicketFilter;
+import com.example.helpdesk.dto.TicketPage;
 import com.example.helpdesk.dto.TicketForm;
 import com.example.helpdesk.dto.TicketStats;
 import com.example.helpdesk.dto.TicketSummary;
@@ -12,6 +14,10 @@ import com.example.helpdesk.repository.AppUserRepository;
 import com.example.helpdesk.repository.TicketRepository;
 import com.example.helpdesk.service.notification.NotificationService;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -136,7 +142,27 @@ public class TicketServiceImpl implements TicketQueryService, TicketCommandServi
                 tickets.countByStatus(TicketStatus.CLOSED), overdue);
     }
 
-    // ───────────── Interne ─────────────
+    @Override
+    @Transactional(readOnly = true)
+    public TicketPage search(TicketFilter filter, int page, int size, String sort) {
+        Pageable pageable = PageRequest.of(Math.max(page, 0), size, sortFor(sort));
+        Page<Ticket> result = tickets.findAll(TicketSpecifications.filter(filter), pageable);
+        LocalDateTime now = LocalDateTime.now();
+        return new TicketPage(
+                result.getContent().stream().map(t -> TicketMapper.toSummary(t, now)).toList(),
+                result.getNumber(), result.getTotalPages(), result.getTotalElements(), size);
+    }
+
+    // ───────────── Interne
+
+    /** Liste blanche des tris autorisés (évite d'exposer n'importe quel champ). */
+    private Sort sortFor(String sort) {
+        return switch (sort == null ? "" : sort) {
+            case "dueAt" -> Sort.by("dueAt").ascending();
+            case "title" -> Sort.by("title").ascending();
+            default -> Sort.by("createdAt").descending();
+        };
+    }
 
     private Ticket getTicket(Long id) {
         return tickets.findById(id).orElseThrow(() -> new NotFoundException("Ticket introuvable : " + id));
